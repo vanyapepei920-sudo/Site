@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171815" />
+    <title>North Support — Центр помощи</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23171815%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%23d8ff62%22 font-family=%22serif%22>N</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#" aria-label="На главную">
+        <span class="brand-mark">R</span>
+        <span>North Support</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#answers">Помощь</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Центр помощи</p>
+          <h1>С чем можем помочь?</h1>
+          <p class="lead">Получите быстрый ответ от помощника или перейдите к оператору.</p>
+        </div>
+
+        <button class="quick-help" id="openChat" type="button">
+          <span>Начать чат</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <section class="answers" id="answers">
+        <h2>Популярные вопросы</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Как изменить или отменить заказ?</summary>
+            <p>Отправьте номер заказа в чат. Помощник проверит доступные варианты и поможет оформить изменение или отмену.</p>
+          </details>
+          <details>
+            <summary>Где отслеживать доставку?</summary>
+            <p>Номер для отслеживания приходит после передачи заказа в службу доставки. Укажите ваш номер заказа, чтобы уточнить статус.</p>
+          </details>
+          <details>
+            <summary>Как вернуть товар или получить возврат?</summary>
+            <p>Сообщите номер заказа и причину возврата. Мы покажем условия и передадим запрос специалисту при необходимости.</p>
+          </details>
+          <details>
+            <summary>Проблема с оплатой</summary>
+            <p>Никогда не сообщайте PIN-код или полный номер карты в чат. Укажите ошибку и последние 4 цифры карты, если они необходимы для проверки.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <p>Нужна помощь с другим вопросом?</p>
+        <button id="openChatFooter" type="button">Написать помощнику</button>
+      </section>
+    </main>
+
+    <aside class="chat" id="chat" aria-label="Чат поддержки" aria-hidden="true">
+      <header class="chat-header">
+        <div>
+          <span class="status-dot"></span>
+          <strong>Помощник</strong>
+        </div>
+        <button id="closeChat" type="button" aria-label="Закрыть чат">×</button>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="message bot">
+          Привет! Я могу помочь с заказом, доставкой, возвратом или оплатой. Что случилось?
+        </div>
+        <div class="suggestions" id="suggestions">
+          <button type="button" data-topic="Заказ">Заказ</button>
+          <button type="button" data-topic="Доставка">Доставка</button>
+          <button type="button" data-topic="Возврат">Возврат</button>
+          <button type="button" data-topic="Оплата">Оплата</button>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <input id="messageInput" type="text" placeholder="Напишите сообщение…" autocomplete="off" />
+        <button type="submit" aria-label="Отправить">↗</button>
+      </form>
+    </aside>
+
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Открыть чат">
+      <span>Чат</span>
+      <span class="status-dot"></span>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
